@@ -59,10 +59,10 @@ def create_contract_criteria_table(list_table_name, table_name):
             continue
         short_description = criterias['shortDescription']
 
-        for criteria in criterias['noticeAwardCriteriaList']:
+        for index, criteria in enumerate(criterias['noticeAwardCriteriaList']):
             criteria_item = [criteria[key] for key in criteria_keys]
-            results.append((documrent_id, short_description, *criteria_item ))
-    criterias = pd.DataFrame(results, columns=['documentId', 'short_description', *criteria_keys])
+            results.append((documrent_id,index, short_description, *criteria_item ))
+    criterias = pd.DataFrame(results, columns=['documentId', 'criteria_index', 'short_description', *criteria_keys])
 
     spark_df = spark.createDataFrame(criterias)
     spark_df.write.mode("overwrite").saveAsTable(table_name)
@@ -90,10 +90,6 @@ create_contract_criteria_table(LIST_TABLE_SOCIAL, SOCIAL_CONTRACT_CRITERIA)
 
 # MAGIC %md
 # MAGIC Create Criteria Table for Romania Project (Social Enterprise Focus)
-
-# COMMAND ----------
-
-# MAGIC %ls
 
 # COMMAND ----------
 

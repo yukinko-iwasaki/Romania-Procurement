@@ -4,7 +4,7 @@
 
 # COMMAND ----------
 
-# MAGIC %restart_python
+# %restart_python
 
 # COMMAND ----------
 
@@ -65,7 +65,7 @@ class Chat:
             api_version="2025-04-01-preview",
         )
 
-    def get_response(self, prompt, max_tokens=5000):
+    def get_response(self, prompt, max_tokens=5000, schema=schema):
         response = self.client.chat.completions.create(
             model="gpt-5",
             messages=[
